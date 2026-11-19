@@ -1,0 +1,5 @@
+.pareto/
+.env
+PROMPT.md
+results.tsv
+.venv/

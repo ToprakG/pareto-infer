@@ -1,0 +1,49 @@
+model:
+  id: Qwen/Qwen2.5-0.5B-Instruct
+  dtype: bfloat16
+  pin_to_shm: true
+  tensor_parallel: 1
+engine:
+  selection: auto
+  include: []
+  baseline: vllm
+  allowed:
+  - vllm
+  - sglang
+  - trtllm
+  port: 8000
+  gpus:
+  - 0
+workload:
+  preset: chat-short
+  concurrencies:
+  - 1
+  - 8
+  - 32
+  prompt_tokens: 128
+  new_tokens: 64
+goal:
+  constraints:
+    ttft_p99_ms: 8000.0
+    itl_p99_ms: 800.0
+    max_vram_gb: null
+    min_top1_match: 0.985
+    max_kl_div: 0.008
+  objectives:
+  - metric: goodput_tok_s
+    concurrencies:
+    - 1
+    - 8
+    - 32
+    direction: max
+  quality_prompts: 32
+search_space:
+  tune_cli_flags: true
+  tune_kernel_configs: true
+  write_custom_kernels: true
+  allow_quantization: false
+  allow_speculative: false
+agent:
+  command: null
+  step_timeout_sec: 300
+  max_hours: 8
