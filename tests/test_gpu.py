@@ -133,6 +133,8 @@ def test_instance_above_confirmed_hourly_cap_is_deleted(tmp_path, monkeypatch):
     monkeypatch.setenv("PARETO_GPU_PROVIDER", "vast")
     monkeypatch.delenv("VAST_INSTANCE_ID", raising=False)
     monkeypatch.delenv("PARETO_SSH_HOST", raising=False)
+    (tmp_path / "id.pub").write_text("ssh-ed25519 AAAA comment\n")
+    monkeypatch.setenv("PARETO_SSH_KEY", str(tmp_path / "id"))
     fake = RepricedVast()
 
     with pytest.raises(RuntimeError, match="above the \\$1.50/hr cap"):
