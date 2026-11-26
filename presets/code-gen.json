@@ -1,0 +1,6 @@
+{
+  "name": "code-gen",
+  "prompts": 64,
+  "prompt_tokens": 1024,
+  "new_tokens": 512
+}

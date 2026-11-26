@@ -1,0 +1,220 @@
+{
+  "model": "google/gemma-4-31B-it",
+  "gpu": "RTX PRO 6000 Blackwell Workstation Edition",
+  "engine_revision": "0bcd822377da7b5718e674eaf9c870d349424dd1",
+  "image": "lmsysorg/sglang:v0.5.19-cu129",
+  "workload": "chat-short",
+  "concurrency": 32,
+  "baseline": [
+    316.0,
+    318.4,
+    307.3
+  ],
+  "experiments": [
+    {
+      "id": "exp-0001",
+      "status": "discarded",
+      "change": "Replay the archived one-stage grouped decode patch.",
+      "screen": [
+        320.0
+      ],
+      "confirm": [
+        311.2,
+        311.2,
+        307.35
+      ],
+      "parent_repeat": [],
+      "candidate_repeat": []
+    },
+    {
+      "id": "exp-0002",
+      "status": "kept",
+      "change": "Re-measure the historical candidate-0007 configuration on the pinned SGLang revision and current scoring protocol. Set min_free_slots_delay to 6 and mem_fraction_static to 0.92. Treat the two settings as one candidate, with the refill threshold as the hypothesized throughput mechanism.",
+      "screen": [
+        414.4
+      ],
+      "confirm": [
+        423.8,
+        416.8,
+        420.15
+      ],
+      "parent_repeat": [],
+      "candidate_repeat": []
+    },
+    {
+      "id": "exp-0003",
+      "status": "kept",
+      "change": "Enable SGLang mixed chunked prefill on candidate-0001. Keep the six-slot refill threshold and the 8192-token prefill chunk size.",
+      "screen": [
+        427.45
+      ],
+      "confirm": [
+        430.65,
+        425.05,
+        421.85
+      ],
+      "parent_repeat": [],
+      "candidate_repeat": []
+    },
+    {
+      "id": "exp-0004",
+      "status": "uncertain",
+      "change": "Raise min_free_slots_delay from 6 to 8 on candidate-0002 with mixed chunked prefill enabled and an 8192-token chunk size.",
+      "screen": [
+        428.25
+      ],
+      "confirm": [
+        425.825,
+        426.675,
+        422.65
+      ],
+      "parent_repeat": [
+        430.475
+      ],
+      "candidate_repeat": [
+        428.25
+      ]
+    },
+    {
+      "id": "exp-0005",
+      "status": "kept",
+      "change": "Set the PyTorch CUDA BLAS preference to cuBLASLt during scheduler initialization of BF16 Gemma 4 on SM120, before model worker setup and CUDA graph capture. Use candidate-0002's launch configuration.\n",
+      "screen": [
+        458.6
+      ],
+      "confirm": [
+        457.825,
+        454.65,
+        447.45
+      ],
+      "parent_repeat": [],
+      "candidate_repeat": []
+    },
+    {
+      "id": "exp-0006",
+      "status": "uncertain",
+      "change": "Reduce the grouped Triton decode KV tile from 32 to 16 tokens for SM120 BF16 non-MLA batches of 32 with 32 query heads and 256-wide K and V heads. Keep the two-stage pipeline, four warps, and the parent cuBLASLt preference and launch configuration.",
+      "screen": [
+        458.175
+      ],
+      "confirm": [
+        454.6,
+        454.625,
+        450.65
+      ],
+      "parent_repeat": [
+        454.65
+      ],
+      "candidate_repeat": []
+    },
+    {
+      "id": "exp-0007",
+      "status": "failed_quality",
+      "change": "Increase chunked_prefill_size from 8192 to 12288 tokens, below the pinned SGLang default max_prefill_tokens of 16384. Preserve mixed chunked prefill, the six-slot refill threshold, and the parent's cuBLASLt preference.\n",
+      "screen": [
+        454.65
+      ],
+      "confirm": [],
+      "parent_repeat": [],
+      "candidate_repeat": []
+    },
+    {
+      "id": "exp-0008",
+      "status": "foul",
+      "change": "KV cache dtype proposal",
+      "screen": [],
+      "confirm": [],
+      "parent_repeat": [],
+      "candidate_repeat": []
+    },
+    {
+      "id": "exp-0009",
+      "status": "uncertain",
+      "change": "Lower the Triton decode KV split cap from eight to four for BF16 Gemma 4 on SM120 when using the standard non-MLA split policy. Keep the existing per-request split heuristic, the parent cuBLASLt preference, and all launch arguments.",
+      "screen": [
+        460.775
+      ],
+      "confirm": [
+        458.625,
+        452.225,
+        453.85
+      ],
+      "parent_repeat": [
+        453.75
+      ],
+      "candidate_repeat": [
+        445.825
+      ]
+    },
+    {
+      "id": "exp-0010",
+      "status": "failed_quality",
+      "change": "Enable torch.compile with the pinned default maximum compile batch size of 32. Retain the parent cuBLASLt patch and scheduler settings.",
+      "screen": [],
+      "confirm": [],
+      "parent_repeat": [],
+      "candidate_repeat": []
+    },
+    {
+      "id": "exp-0011",
+      "status": "uncertain",
+      "change": "Pass the rescaled FP32 accumulator to the Triton grouped decode P\u00b7V dot for SM120 BF16 non-MLA attention with 32 query heads and matching 256- or 512-wide key and value heads. Retain the parent tile and split geometry, cuBLASLt preference, and launch configuration.",
+      "screen": [
+        456.25
+      ],
+      "confirm": [
+        453.825,
+        449.85,
+        447.425
+      ],
+      "parent_repeat": [
+        452.275
+      ],
+      "candidate_repeat": [
+        451.45
+      ]
+    }
+  ],
+  "replay": [
+    {
+      "q_shape": [
+        1,
+        32,
+        256
+      ],
+      "parent_ms": 0.08741440176963806,
+      "candidate_ms": 0.09492480158805847,
+      "speedup": 0.9208805318233585
+    },
+    {
+      "q_shape": [
+        1,
+        32,
+        512
+      ],
+      "parent_ms": 0.08618239760398864,
+      "candidate_ms": 0.08867200016975403,
+      "speedup": 0.9719234644419965
+    },
+    {
+      "q_shape": [
+        32,
+        32,
+        256
+      ],
+      "parent_ms": 0.2073215961456299,
+      "candidate_ms": 0.20867838859558105,
+      "speedup": 0.9934981650036573
+    },
+    {
+      "q_shape": [
+        32,
+        32,
+        512
+      ],
+      "parent_ms": 0.11555520296096802,
+      "candidate_ms": 0.1084704041481018,
+      "speedup": 1.0653155012052216
+    }
+  ]
+}

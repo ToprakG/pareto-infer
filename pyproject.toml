@@ -1,0 +1,25 @@
+[project]
+name = "pareto-infer"
+version = "0.1.0"
+description = "Autonomous inference deployment optimizer. The user sets the goal. The harness picks compatible engines and keeps a Pareto archive."
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+dependencies = ["pyyaml>=6"]
+
+[project.scripts]
+pareto-infer = "pareto_infer.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,6 @@
+{
+  "name": "rag-long",
+  "prompts": 32,
+  "prompt_tokens": 4096,
+  "new_tokens": 256
+}

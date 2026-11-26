@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1430" viewBox="0 0 960 1430">
+<rect width="100%" height="100%" rx="17" fill="#0b1825"/>
+<style>text{font-family:system-ui,sans-serif;fill:#e8f0f5}.muted{fill:#a7bdcd;font-size:13px}</style>
+<text x="32" y="35" font-size="25" font-weight="700">Serving rate by experiment</text>
+<text x="32" y="60" class="muted">Each model uses its own baseline · all points are measured</text>
+<text x="32" y="98" font-size="18" font-weight="650">Qwen2.5-Coder-3B-Instruct</text>
+<text x="32" y="120" class="muted">NVIDIA GeForce RTX 4090 · vllm 0.8.3 · concurrency 48 · output throughput</text>
+<path d="M92 244.0H920" stroke="#365067"/>
+<text x="80" y="248.0" text-anchor="end" class="muted">0.90×</text>
+<path d="M92 214.4H920" stroke="#365067" stroke-dasharray="5 5"/>
+<text x="80" y="218.4" text-anchor="end" class="muted">1.00×</text>
+<path d="M92 134.0H920" stroke="#365067"/>
+<text x="80" y="138.0" text-anchor="end" class="muted">1.27×</text>
+<text x="368.0" y="266" text-anchor="middle" class="muted">1</text>
+<text x="644.0" y="266" text-anchor="middle" class="muted">2</text>
+<text x="920.0" y="266" text-anchor="middle" class="muted">3</text>
+<text x="92.0" y="266" text-anchor="middle" class="muted">0</text>
+<path d="M92.0 214.4H368.0V157.6H644.0V151.3H920.0" fill="none" stroke="#41dbbc" stroke-width="3"/>
+<circle cx="92.0" cy="214.4" r="5" fill="#f0f6ff"><title>baseline · 1.000×</title></circle>
+<circle cx="368.0" cy="158.0" r="5" fill="#80a7bf"><title>kept · 1.191×</title></circle>
+<circle cx="368.0" cy="157.6" r="5" fill="#41dbbc"><title>accepted · 1.193×</title></circle>
+<circle cx="644.0" cy="141.4" r="5" fill="#80a7bf"><title>kept · 1.247×</title></circle>
+<circle cx="644.0" cy="151.3" r="5" fill="#41dbbc"><title>accepted · 1.214×</title></circle>
+<circle cx="920.0" cy="158.7" r="5" fill="#80a7bf"><title>discarded · 1.189×</title></circle>
+<text x="920" y="102" text-anchor="end" font-size="18">+21.4% best confirmed</text>
+<text x="32" y="318" font-size="18" font-weight="650">Qwen2.5-0.5B-Instruct</text>
+<text x="32" y="340" class="muted">RTX 3060 · vLLM 0.8.3 · concurrency 8 · goodput</text>
+<path d="M92 464.0H920" stroke="#365067"/>
+<text x="80" y="468.0" text-anchor="end" class="muted">0.90×</text>
+<path d="M92 409.0H920" stroke="#365067" stroke-dasharray="5 5"/>
+<text x="80" y="413.0" text-anchor="end" class="muted">1.00×</text>
+<path d="M92 354.0H920" stroke="#365067"/>
+<text x="80" y="358.0" text-anchor="end" class="muted">1.10×</text>
+<text x="368.0" y="486" text-anchor="middle" class="muted">1</text>
+<text x="644.0" y="486" text-anchor="middle" class="muted">2</text>
+<text x="920.0" y="486" text-anchor="middle" class="muted">3</text>
+<text x="92.0" y="486" text-anchor="middle" class="muted">0</text>
+<path d="M92.0 409.0H368.0H644.0H920.0V377.6" fill="none" stroke="#41dbbc" stroke-width="3"/>
+<circle cx="92.0" cy="409.0" r="5" fill="#f0f6ff"><title>baseline · 1.000×</title></circle>
+<circle cx="368.0" cy="423.3" r="5" fill="#ff9b88"><title>failed_slo · 0.974×</title></circle>
+<circle cx="644.0" cy="428.4" r="5" fill="#80a7bf"><title>discarded · 0.965×</title></circle>
+<circle cx="920.0" cy="382.1" r="5" fill="#80a7bf"><title>kept · 1.049×</title></circle>
+<circle cx="920.0" cy="377.6" r="5" fill="#41dbbc"><title>accepted · 1.057×</title></circle>
+<text x="920" y="322" text-anchor="end" font-size="18">+5.7% best confirmed</text>
+<text x="32" y="538" font-size="18" font-weight="650">Mistral-7B-Instruct-v0.3</text>
+<text x="32" y="560" class="muted">NVIDIA GeForce RTX 4090 · vllm 0.8.3 · concurrency 16 · goodput</text>
+<path d="M92 684.0H920" stroke="#365067"/>
+<text x="80" y="688.0" text-anchor="end" class="muted">0.72×</text>
+<path d="M92 618.4H920" stroke="#365067" stroke-dasharray="5 5"/>
+<text x="80" y="622.4" text-anchor="end" class="muted">1.00×</text>
+<path d="M92 574.0H920" stroke="#365067"/>
+<text x="80" y="578.0" text-anchor="end" class="muted">1.19×</text>
+<text x="368.0" y="706" text-anchor="middle" class="muted">1</text>
+<text x="644.0" y="706" text-anchor="middle" class="muted">2</text>
+<text x="920.0" y="706" text-anchor="middle" class="muted">3</text>
+<text x="92.0" y="706" text-anchor="middle" class="muted">0</text>
+<path d="M92.0 618.4H368.0H644.0V609.9H920.0V603.2" fill="none" stroke="#41dbbc" stroke-width="3"/>
+<circle cx="92.0" cy="618.4" r="5" fill="#f0f6ff"><title>baseline · 1.000×</title></circle>
+<circle cx="368.0" cy="579.9" r="5" fill="#f6c86e"><title>uncertain · 1.162×</title></circle>
+<circle cx="368.0" cy="678.1" r="5" fill="#f6c86e"><title>uncertain · 0.749×</title></circle>
+<circle cx="644.0" cy="617.4" r="5" fill="#80a7bf"><title>kept · 1.004×</title></circle>
+<circle cx="644.0" cy="609.9" r="5" fill="#41dbbc"><title>accepted · 1.036×</title></circle>
+<circle cx="920.0" cy="603.6" r="5" fill="#80a7bf"><title>kept · 1.062×</title></circle>
+<circle cx="920.0" cy="603.2" r="5" fill="#41dbbc"><title>accepted · 1.064×</title></circle>
+<text x="920" y="542" text-anchor="end" font-size="18">+6.4% best confirmed</text>
+<text x="32" y="758" font-size="18" font-weight="650">Qwen2.5-7B-Instruct</text>
+<text x="32" y="780" class="muted">NVIDIA GeForce RTX 4090 · vllm 0.8.3 · concurrency 16 · goodput</text>
+<path d="M92 904.0H920" stroke="#365067"/>
+<text x="80" y="908.0" text-anchor="end" class="muted">0.87×</text>
+<path d="M92 842.1H920" stroke="#365067" stroke-dasharray="5 5"/>
+<text x="80" y="846.1" text-anchor="end" class="muted">1.00×</text>
+<path d="M92 794.0H920" stroke="#365067"/>
+<text x="80" y="798.0" text-anchor="end" class="muted">1.10×</text>
+<text x="368.0" y="926" text-anchor="middle" class="muted">1</text>
+<text x="644.0" y="926" text-anchor="middle" class="muted">2</text>
+<text x="920.0" y="926" text-anchor="middle" class="muted">3</text>
+<text x="92.0" y="926" text-anchor="middle" class="muted">0</text>
+<path d="M92.0 842.1H368.0H644.0H920.0" fill="none" stroke="#41dbbc" stroke-width="3"/>
+<circle cx="92.0" cy="842.1" r="5" fill="#f0f6ff"><title>baseline · 1.000×</title></circle>
+<circle cx="368.0" cy="892.0" r="5" fill="#80a7bf"><title>discarded · 0.896×</title></circle>
+<circle cx="644.0" cy="881.1" r="5" fill="#80a7bf"><title>discarded · 0.919×</title></circle>
+<circle cx="920.0" cy="841.3" r="5" fill="#f6c86e"><title>uncertain · 1.002×</title></circle>
+<circle cx="920.0" cy="878.3" r="5" fill="#f6c86e"><title>uncertain · 0.925×</title></circle>
+<text x="920" y="762" text-anchor="end" font-size="18">Baseline retained</text>
+<text x="32" y="978" font-size="18" font-weight="650">SmolLM2-1.7B-Instruct</text>
+<text x="32" y="1000" class="muted">NVIDIA RTX A6000 · vllm 0.8.3 · concurrency 48 · goodput</text>
+<path d="M92 1124.0H920" stroke="#365067"/>
+<text x="80" y="1128.0" text-anchor="end" class="muted">0.00×</text>
+<path d="M92 1033.8H920" stroke="#365067" stroke-dasharray="5 5"/>
+<text x="80" y="1037.8" text-anchor="end" class="muted">1.00×</text>
+<path d="M92 1014.0H920" stroke="#365067"/>
+<text x="80" y="1018.0" text-anchor="end" class="muted">1.22×</text>
+<text x="368.0" y="1146" text-anchor="middle" class="muted">1</text>
+<text x="644.0" y="1146" text-anchor="middle" class="muted">2</text>
+<text x="920.0" y="1146" text-anchor="middle" class="muted">3</text>
+<text x="92.0" y="1146" text-anchor="middle" class="muted">0</text>
+<circle cx="92.0" cy="1033.8" r="5" fill="#f0f6ff"><title>baseline · 1.000×</title></circle>
+<circle cx="368.0" cy="1124.0" r="5" fill="#ff9b88"><title>failed_slo · 0.000×</title></circle>
+<circle cx="644.0" cy="1124.0" r="5" fill="#ff9b88"><title>failed_slo · 0.000×</title></circle>
+<circle cx="920.0" cy="1124.0" r="5" fill="#ff9b88"><title>failed_slo · 0.000×</title></circle>
+<text x="920" y="982" text-anchor="end" font-size="18">No feasible point confirmed</text>
+<text x="32" y="1198" font-size="18" font-weight="650">Qwen2.5-Coder-3B-Instruct</text>
+<text x="32" y="1220" class="muted">NVIDIA RTX A6000 · vllm 0.8.3 · concurrency 48 · goodput</text>
+<path d="M92 1344.0H920" stroke="#365067"/>
+<text x="80" y="1348.0" text-anchor="end" class="muted">0.00×</text>
+<path d="M92 1253.8H920" stroke="#365067" stroke-dasharray="5 5"/>
+<text x="80" y="1257.8" text-anchor="end" class="muted">1.00×</text>
+<path d="M92 1234.0H920" stroke="#365067"/>
+<text x="80" y="1238.0" text-anchor="end" class="muted">1.22×</text>
+<text x="368.0" y="1366" text-anchor="middle" class="muted">1</text>
+<text x="644.0" y="1366" text-anchor="middle" class="muted">2</text>
+<text x="920.0" y="1366" text-anchor="middle" class="muted">3</text>
+<text x="92.0" y="1366" text-anchor="middle" class="muted">0</text>
+<circle cx="92.0" cy="1253.8" r="5" fill="#f0f6ff"><title>baseline · 1.000×</title></circle>
+<circle cx="368.0" cy="1344.0" r="5" fill="#ff9b88"><title>failed_slo · 0.000×</title></circle>
+<circle cx="644.0" cy="1344.0" r="5" fill="#ff9b88"><title>failed_slo · 0.000×</title></circle>
+<circle cx="920.0" cy="1344.0" r="5" fill="#ff9b88"><title>failed_slo · 0.000×</title></circle>
+<text x="920" y="1202" text-anchor="end" font-size="18">No feasible point confirmed</text>
+<text x="32" y="1408" class="muted">0 baseline  ·  blue screening  ·  coral latency miss  ·  amber uncertain  ·  lavender search progress  ·  teal best confirmed</text>
+</svg>

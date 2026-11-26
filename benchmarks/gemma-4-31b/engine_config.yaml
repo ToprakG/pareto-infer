@@ -1,0 +1,10 @@
+engine: sglang
+tensor_parallel: 1
+args:
+  dtype: bfloat16
+  mem_fraction_static: 0.92
+  max_running_requests: 32
+  chunked_prefill_size: 8192
+  min_free_slots_delay: 6
+  enable_mixed_chunk: true
+env: {}

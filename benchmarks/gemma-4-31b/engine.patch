@@ -1,0 +1,27 @@
+diff --git a/python/sglang/srt/managers/scheduler.py b/python/sglang/srt/managers/scheduler.py
+index bccbf46..8b03805 100644
+--- a/python/sglang/srt/managers/scheduler.py
++++ b/python/sglang/srt/managers/scheduler.py
+@@ -39,6 +39,7 @@ from sglang.srt.runtime_context import (
+     get_model,
+     get_observability,
+     get_parallel,
++    get_platform,
+     get_schedule,
+     get_serving,
+     get_spec,
+@@ -949,6 +950,14 @@ class Scheduler(
+         initialize_fp4_gemm_config()
+         initialize_bf16_gemm_config(self.server_args)
+ 
++        if (
++            get_platform().is_sm120
++            and self.model_config.dtype == torch.bfloat16
++            and set(self.model_config.hf_config.architectures or ())
++            & {"Gemma4ForCausalLM", "Gemma4ForConditionalGeneration"}
++        ):
++            torch.backends.cuda.preferred_blas_library("cublaslt")
++
+         # This must be called after initialize_moe_config
+         self.require_mlp_sync = require_mlp_sync()
+ 

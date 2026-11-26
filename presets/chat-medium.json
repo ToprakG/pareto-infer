@@ -1,0 +1,6 @@
+{
+  "name": "chat-medium",
+  "prompts": 64,
+  "prompt_tokens": 512,
+  "new_tokens": 256
+}

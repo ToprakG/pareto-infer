@@ -1,0 +1,6 @@
+{
+  "name": "chat-short",
+  "prompts": 64,
+  "prompt_tokens": 128,
+  "new_tokens": 64
+}

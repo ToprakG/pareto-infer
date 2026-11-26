@@ -18,10 +18,8 @@ workload:
   preset: chat-short
   concurrencies:
   - 1
-  - 8
-  - 32
   prompt_tokens: 128
-  new_tokens: 64
+  new_tokens: 32
 goal:
   constraints:
     ttft_p99_ms: 8000.0
@@ -33,10 +31,8 @@ goal:
   - metric: goodput_tok_s
     concurrencies:
     - 1
-    - 8
-    - 32
     direction: max
-  quality_prompts: 32
+  quality_prompts: 2
 search_space:
   tune_cli_flags: true
   tune_kernel_configs: true

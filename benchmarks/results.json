@@ -1,0 +1,732 @@
+[
+  {
+    "model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "engine": "vllm 0.8.3",
+    "workload": "chat-short",
+    "concurrency": 48,
+    "generation_tokens": 64,
+    "objective": "output_tok_s",
+    "direction": "max",
+    "ttft_p99_ms_limit": null,
+    "itl_p99_ms_limit": null,
+    "baseline": 1421.415007570243,
+    "baseline_feasible": true,
+    "baseline_trials": [
+      {
+        "ttft_p99_ms": 6004.489,
+        "itl_p99_ms": 146.577,
+        "output_tok_s": 1331.2,
+        "goodput_tok_s": 1331.2,
+        "vram_gb": 21.717
+      },
+      {
+        "ttft_p99_ms": 1476.622,
+        "itl_p99_ms": 100.178,
+        "output_tok_s": 2083.2,
+        "goodput_tok_s": 2083.2,
+        "vram_gb": 21.717
+      },
+      {
+        "ttft_p99_ms": 1502.419,
+        "itl_p99_ms": 98.09,
+        "output_tok_s": 2105.6,
+        "goodput_tok_s": 2105.6,
+        "vram_gb": 21.717
+      }
+    ],
+    "attempts": [
+      {
+        "experiment": "exp-0001",
+        "status": "kept",
+        "change": "set max_num_seqs from 32 to 64",
+        "screen": 1692.8,
+        "confirmation_mean": 1861.3333333333333,
+        "conservative": 1695.0434905934276,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 2729.382,
+            "itl_p99_ms": 103.101,
+            "output_tok_s": 1692.8,
+            "goodput_tok_s": 1692.8,
+            "vram_gb": 21.932
+          }
+        ],
+        "confirmation_trials": [
+          {
+            "ttft_p99_ms": 2701.605,
+            "itl_p99_ms": 99.175,
+            "output_tok_s": 1696.0,
+            "goodput_tok_s": 1696.0,
+            "vram_gb": 21.93
+          },
+          {
+            "ttft_p99_ms": 1032.94,
+            "itl_p99_ms": 103.109,
+            "output_tok_s": 2044.8,
+            "goodput_tok_s": 2044.8,
+            "vram_gb": 21.932
+          },
+          {
+            "ttft_p99_ms": 1113.906,
+            "itl_p99_ms": 98.275,
+            "output_tok_s": 1843.2,
+            "goodput_tok_s": 1843.2,
+            "vram_gb": 21.932
+          }
+        ],
+        "gate_detail": null
+      },
+      {
+        "experiment": "exp-0002",
+        "status": "kept",
+        "change": "set max_num_batched_tokens from 8192 to 4096",
+        "screen": 1772.8,
+        "confirmation_mean": 1800.5333333333335,
+        "conservative": 1725.0283677513557,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 2720.33,
+            "itl_p99_ms": 102.985,
+            "output_tok_s": 1772.8,
+            "goodput_tok_s": 1772.8,
+            "vram_gb": 21.908
+          }
+        ],
+        "confirmation_trials": [
+          {
+            "ttft_p99_ms": 2844.728,
+            "itl_p99_ms": 102.148,
+            "output_tok_s": 1708.8,
+            "goodput_tok_s": 1708.8,
+            "vram_gb": 21.908
+          },
+          {
+            "ttft_p99_ms": 993.251,
+            "itl_p99_ms": 101.41,
+            "output_tok_s": 1849.6,
+            "goodput_tok_s": 1849.6,
+            "vram_gb": 21.908
+          },
+          {
+            "ttft_p99_ms": 1131.783,
+            "itl_p99_ms": 100.475,
+            "output_tok_s": 1843.2,
+            "goodput_tok_s": 1843.2,
+            "vram_gb": 21.908
+          }
+        ],
+        "gate_detail": null
+      },
+      {
+        "experiment": "exp-0003",
+        "status": "discarded",
+        "change": "set max_num_batched_tokens from 4096 to 16384",
+        "screen": 1689.6,
+        "confirmation_mean": null,
+        "conservative": null,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 2798.642,
+            "itl_p99_ms": 29.752,
+            "output_tok_s": 1689.6,
+            "goodput_tok_s": 1689.6,
+            "vram_gb": 22.229
+          }
+        ],
+        "confirmation_trials": [],
+        "gate_detail": "screen dominated by candidate-0002"
+      }
+    ]
+  },
+  {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "gpu": "RTX 3060",
+    "engine": "vLLM 0.8.3",
+    "workload": "chat-short",
+    "concurrency": 8,
+    "generation_tokens": 64,
+    "objective": "goodput_tok_s",
+    "direction": "max",
+    "ttft_p99_ms_limit": 2500.0,
+    "itl_p99_ms_limit": 100.0,
+    "baseline": 341.67263489580887,
+    "baseline_feasible": true,
+    "baseline_trials": [
+      {
+        "ttft_p99_ms": 2131.005,
+        "itl_p99_ms": 25.324,
+        "output_tok_s": 342.4,
+        "goodput_tok_s": 342.4,
+        "vram_gb": 10.499
+      },
+      {
+        "ttft_p99_ms": 807.012,
+        "itl_p99_ms": 24.27,
+        "output_tok_s": 384.0,
+        "goodput_tok_s": 384.0,
+        "vram_gb": 10.499
+      },
+      {
+        "ttft_p99_ms": 825.261,
+        "itl_p99_ms": 22.66,
+        "output_tok_s": 384.0,
+        "goodput_tok_s": 358.4,
+        "vram_gb": 10.499
+      }
+    ],
+    "attempts": [
+      {
+        "experiment": "exp-0001",
+        "status": "failed_slo",
+        "change": "set max_num_seqs from 32 to 4",
+        "screen": 332.8,
+        "confirmation_mean": null,
+        "conservative": null,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 2697.371,
+            "itl_p99_ms": 31.077,
+            "output_tok_s": 345.6,
+            "goodput_tok_s": 332.8,
+            "vram_gb": 10.628
+          }
+        ],
+        "confirmation_trials": [],
+        "gate_detail": "ttft_p99 over by 197.4 ms"
+      },
+      {
+        "experiment": "exp-0002",
+        "status": "discarded",
+        "change": "set max_num_seqs from 32 to 8",
+        "screen": 329.6,
+        "confirmation_mean": null,
+        "conservative": null,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 2056.969,
+            "itl_p99_ms": 26.81,
+            "output_tok_s": 336.0,
+            "goodput_tok_s": 329.6,
+            "vram_gb": 10.753
+          }
+        ],
+        "confirmation_trials": [],
+        "gate_detail": "screen dominated by candidate-0000"
+      },
+      {
+        "experiment": "exp-0003",
+        "status": "kept",
+        "change": "set max_num_batched_tokens from 8192 to 2048",
+        "screen": 358.4,
+        "confirmation_mean": 374.40000000000003,
+        "conservative": 361.1537651510879,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 2049.628,
+            "itl_p99_ms": 25.81,
+            "output_tok_s": 358.4,
+            "goodput_tok_s": 358.4,
+            "vram_gb": 10.878
+          }
+        ],
+        "confirmation_trials": [
+          {
+            "ttft_p99_ms": 2090.444,
+            "itl_p99_ms": 22.412,
+            "output_tok_s": 358.4,
+            "goodput_tok_s": 358.4,
+            "vram_gb": 10.901
+          },
+          {
+            "ttft_p99_ms": 811.015,
+            "itl_p99_ms": 25.968,
+            "output_tok_s": 384.0,
+            "goodput_tok_s": 384.0,
+            "vram_gb": 10.901
+          },
+          {
+            "ttft_p99_ms": 803.367,
+            "itl_p99_ms": 20.19,
+            "output_tok_s": 384.0,
+            "goodput_tok_s": 380.8,
+            "vram_gb": 10.901
+          }
+        ],
+        "gate_detail": null
+      }
+    ]
+  },
+  {
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "engine": "vllm 0.8.3",
+    "workload": "chat-short",
+    "concurrency": 16,
+    "generation_tokens": 64,
+    "objective": "goodput_tok_s",
+    "direction": "max",
+    "ttft_p99_ms_limit": 5000.0,
+    "itl_p99_ms_limit": 125.0,
+    "baseline": 385.58117711776185,
+    "baseline_feasible": true,
+    "baseline_trials": [
+      {
+        "ttft_p99_ms": 1742.896,
+        "itl_p99_ms": 104.824,
+        "output_tok_s": 457.6,
+        "goodput_tok_s": 368.0,
+        "vram_gb": 21.856
+      },
+      {
+        "ttft_p99_ms": 924.478,
+        "itl_p99_ms": 106.005,
+        "output_tok_s": 512.0,
+        "goodput_tok_s": 512.0,
+        "vram_gb": 21.856
+      },
+      {
+        "ttft_p99_ms": 826.175,
+        "itl_p99_ms": 103.526,
+        "output_tok_s": 524.8,
+        "goodput_tok_s": 524.8,
+        "vram_gb": 21.856
+      }
+    ],
+    "attempts": [
+      {
+        "experiment": "exp-0001",
+        "status": "uncertain",
+        "change": "set max_num_seqs from 32 to 64",
+        "screen": 448.0,
+        "confirmation_mean": 396.8,
+        "conservative": 288.75885276577014,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 1737.011,
+            "itl_p99_ms": 103.913,
+            "output_tok_s": 460.8,
+            "goodput_tok_s": 448.0,
+            "vram_gb": 22.106
+          }
+        ],
+        "confirmation_trials": [
+          {
+            "ttft_p99_ms": 1766.234,
+            "itl_p99_ms": 104.226,
+            "output_tok_s": 460.8,
+            "goodput_tok_s": 435.2,
+            "vram_gb": 22.476
+          },
+          {
+            "ttft_p99_ms": 887.44,
+            "itl_p99_ms": 104.341,
+            "output_tok_s": 512.0,
+            "goodput_tok_s": 486.4,
+            "vram_gb": 22.476
+          },
+          {
+            "ttft_p99_ms": 933.915,
+            "itl_p99_ms": 137.73,
+            "output_tok_s": 512.0,
+            "goodput_tok_s": 268.8,
+            "vram_gb": 22.476
+          }
+        ],
+        "gate_detail": "itl_p99 over by 8.8 ms"
+      },
+      {
+        "experiment": "exp-0002",
+        "status": "kept",
+        "change": "set max_num_batched_tokens from 8192 to 4096",
+        "screen": 387.2,
+        "confirmation_mean": 459.73333333333335,
+        "conservative": 399.38748525646963,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 1761.416,
+            "itl_p99_ms": 102.78,
+            "output_tok_s": 457.6,
+            "goodput_tok_s": 387.2,
+            "vram_gb": 21.903
+          }
+        ],
+        "confirmation_trials": [
+          {
+            "ttft_p99_ms": 1754.539,
+            "itl_p99_ms": 101.628,
+            "output_tok_s": 460.8,
+            "goodput_tok_s": 387.2,
+            "vram_gb": 21.903
+          },
+          {
+            "ttft_p99_ms": 833.461,
+            "itl_p99_ms": 103.537,
+            "output_tok_s": 518.4,
+            "goodput_tok_s": 505.6,
+            "vram_gb": 21.903
+          },
+          {
+            "ttft_p99_ms": 998.331,
+            "itl_p99_ms": 104.074,
+            "output_tok_s": 518.4,
+            "goodput_tok_s": 486.4,
+            "vram_gb": 21.903
+          }
+        ],
+        "gate_detail": null
+      },
+      {
+        "experiment": "exp-0003",
+        "status": "kept",
+        "change": "set max_num_batched_tokens from 8192 to 16384",
+        "screen": 409.6,
+        "confirmation_mean": 467.2,
+        "conservative": 410.2663262517093,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 1785.656,
+            "itl_p99_ms": 107.153,
+            "output_tok_s": 460.8,
+            "goodput_tok_s": 409.6,
+            "vram_gb": 21.265
+          }
+        ],
+        "confirmation_trials": [
+          {
+            "ttft_p99_ms": 1844.408,
+            "itl_p99_ms": 105.861,
+            "output_tok_s": 460.8,
+            "goodput_tok_s": 400.0,
+            "vram_gb": 21.265
+          },
+          {
+            "ttft_p99_ms": 836.566,
+            "itl_p99_ms": 101.759,
+            "output_tok_s": 515.2,
+            "goodput_tok_s": 515.2,
+            "vram_gb": 21.265
+          },
+          {
+            "ttft_p99_ms": 872.228,
+            "itl_p99_ms": 103.857,
+            "output_tok_s": 512.0,
+            "goodput_tok_s": 486.4,
+            "vram_gb": 21.265
+          }
+        ],
+        "gate_detail": null
+      }
+    ]
+  },
+  {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "engine": "vllm 0.8.3",
+    "workload": "chat-short",
+    "concurrency": 16,
+    "generation_tokens": 64,
+    "objective": "goodput_tok_s",
+    "direction": "max",
+    "ttft_p99_ms_limit": 5000.0,
+    "itl_p99_ms_limit": 125.0,
+    "baseline": 424.92995805782556,
+    "baseline_feasible": true,
+    "baseline_trials": [
+      {
+        "ttft_p99_ms": 1615.52,
+        "itl_p99_ms": 104.149,
+        "output_tok_s": 460.8,
+        "goodput_tok_s": 412.8,
+        "vram_gb": 21.966
+      },
+      {
+        "ttft_p99_ms": 825.507,
+        "itl_p99_ms": 104.663,
+        "output_tok_s": 563.2,
+        "goodput_tok_s": 521.6,
+        "vram_gb": 21.966
+      },
+      {
+        "ttft_p99_ms": 824.782,
+        "itl_p99_ms": 105.049,
+        "output_tok_s": 563.2,
+        "goodput_tok_s": 512.0,
+        "vram_gb": 21.966
+      }
+    ],
+    "attempts": [
+      {
+        "experiment": "exp-0001",
+        "status": "discarded",
+        "change": "set max_num_seqs from 32 to 64",
+        "screen": 380.8,
+        "confirmation_mean": null,
+        "conservative": null,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 1644.301,
+            "itl_p99_ms": 105.818,
+            "output_tok_s": 460.8,
+            "goodput_tok_s": 380.8,
+            "vram_gb": 22.249
+          }
+        ],
+        "confirmation_trials": [],
+        "gate_detail": "screen dominated by candidate-0000"
+      },
+      {
+        "experiment": "exp-0002",
+        "status": "discarded",
+        "change": "set max_num_batched_tokens from 8192 to 4096",
+        "screen": 390.4,
+        "confirmation_mean": null,
+        "conservative": null,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 1616.202,
+            "itl_p99_ms": 105.2,
+            "output_tok_s": 460.8,
+            "goodput_tok_s": 390.4,
+            "vram_gb": 22.009
+          }
+        ],
+        "confirmation_trials": [],
+        "gate_detail": "screen dominated by candidate-0000"
+      },
+      {
+        "experiment": "exp-0003",
+        "status": "uncertain",
+        "change": "set max_num_batched_tokens from 8192 to 16384",
+        "screen": 425.6,
+        "confirmation_mean": 478.93333333333334,
+        "conservative": 392.9088140456315,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 1649.083,
+            "itl_p99_ms": 103.146,
+            "output_tok_s": 460.8,
+            "goodput_tok_s": 425.6,
+            "vram_gb": 21.261
+          }
+        ],
+        "confirmation_trials": [
+          {
+            "ttft_p99_ms": 1690.051,
+            "itl_p99_ms": 106.919,
+            "output_tok_s": 460.8,
+            "goodput_tok_s": 374.4,
+            "vram_gb": 21.261
+          },
+          {
+            "ttft_p99_ms": 868.78,
+            "itl_p99_ms": 102.996,
+            "output_tok_s": 563.2,
+            "goodput_tok_s": 534.4,
+            "vram_gb": 21.261
+          },
+          {
+            "ttft_p99_ms": 849.712,
+            "itl_p99_ms": 106.418,
+            "output_tok_s": 560.0,
+            "goodput_tok_s": 528.0,
+            "vram_gb": 21.261
+          }
+        ],
+        "gate_detail": "objective interval crosses candidate-0000"
+      }
+    ]
+  },
+  {
+    "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "gpu": "NVIDIA RTX A6000",
+    "engine": "vllm 0.8.3",
+    "workload": "chat-medium",
+    "concurrency": 48,
+    "generation_tokens": 256,
+    "objective": "goodput_tok_s",
+    "direction": "max",
+    "ttft_p99_ms_limit": 5000.0,
+    "itl_p99_ms_limit": 125.0,
+    "baseline": 68.42630905566989,
+    "baseline_feasible": false,
+    "baseline_trials": [
+      {
+        "ttft_p99_ms": 14740.296,
+        "itl_p99_ms": 312.819,
+        "output_tok_s": 409.6,
+        "goodput_tok_s": 0.0,
+        "vram_gb": 42.98
+      },
+      {
+        "ttft_p99_ms": 9396.599,
+        "itl_p99_ms": 116.105,
+        "output_tok_s": 819.2,
+        "goodput_tok_s": 601.6,
+        "vram_gb": 42.98
+      },
+      {
+        "ttft_p99_ms": 9136.31,
+        "itl_p99_ms": 116.105,
+        "output_tok_s": 819.2,
+        "goodput_tok_s": 563.2,
+        "vram_gb": 42.98
+      }
+    ],
+    "attempts": [
+      {
+        "experiment": "exp-0001",
+        "status": "failed_slo",
+        "change": "set max_num_seqs from 32 to 64",
+        "screen": 0.0,
+        "confirmation_mean": null,
+        "conservative": null,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 6474.89,
+            "itl_p99_ms": 314.183,
+            "output_tok_s": 614.4,
+            "goodput_tok_s": 0.0,
+            "vram_gb": 43.207
+          }
+        ],
+        "confirmation_trials": [],
+        "gate_detail": "ttft_p99 over by 1474.9 ms; itl_p99 over by 189.2 ms"
+      },
+      {
+        "experiment": "exp-0002",
+        "status": "failed_slo",
+        "change": "set max_num_batched_tokens from 8192 to 4096",
+        "screen": 0.0,
+        "confirmation_mean": null,
+        "conservative": null,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 14686.424,
+            "itl_p99_ms": 176.264,
+            "output_tok_s": 409.6,
+            "goodput_tok_s": 0.0,
+            "vram_gb": 43.199
+          }
+        ],
+        "confirmation_trials": [],
+        "gate_detail": "ttft_p99 over by 9686.4 ms; itl_p99 over by 51.3 ms"
+      },
+      {
+        "experiment": "exp-0003",
+        "status": "failed_slo",
+        "change": "set max_num_batched_tokens from 8192 to 16384",
+        "screen": 0.0,
+        "confirmation_mean": null,
+        "conservative": null,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 14839.145,
+            "itl_p99_ms": 134.936,
+            "output_tok_s": 409.6,
+            "goodput_tok_s": 0.0,
+            "vram_gb": 43.387
+          }
+        ],
+        "confirmation_trials": [],
+        "gate_detail": "ttft_p99 over by 9839.1 ms; itl_p99 over by 9.9 ms"
+      }
+    ]
+  },
+  {
+    "model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+    "gpu": "NVIDIA RTX A6000",
+    "engine": "vllm 0.8.3",
+    "workload": "chat-medium",
+    "concurrency": 48,
+    "generation_tokens": 256,
+    "objective": "goodput_tok_s",
+    "direction": "max",
+    "ttft_p99_ms_limit": 5000.0,
+    "itl_p99_ms_limit": 125.0,
+    "baseline": 96.9796266666666,
+    "baseline_feasible": false,
+    "baseline_trials": [
+      {
+        "ttft_p99_ms": 15133.66,
+        "itl_p99_ms": 493.737,
+        "output_tok_s": 409.6,
+        "goodput_tok_s": 0.0,
+        "vram_gb": 43.287
+      },
+      {
+        "ttft_p99_ms": 7544.584,
+        "itl_p99_ms": 52.16,
+        "output_tok_s": 1228.8,
+        "goodput_tok_s": 819.2,
+        "vram_gb": 43.287
+      },
+      {
+        "ttft_p99_ms": 6333.206,
+        "itl_p99_ms": 45.783,
+        "output_tok_s": 1228.8,
+        "goodput_tok_s": 819.2,
+        "vram_gb": 43.287
+      }
+    ],
+    "attempts": [
+      {
+        "experiment": "exp-0001",
+        "status": "failed_slo",
+        "change": "set max_num_seqs from 32 to 64",
+        "screen": 0.0,
+        "confirmation_mean": null,
+        "conservative": null,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 9825.309,
+            "itl_p99_ms": 507.67,
+            "output_tok_s": 614.4,
+            "goodput_tok_s": 0.0,
+            "vram_gb": 43.514
+          }
+        ],
+        "confirmation_trials": [],
+        "gate_detail": "ttft_p99 over by 4825.3 ms; itl_p99 over by 382.7 ms"
+      },
+      {
+        "experiment": "exp-0002",
+        "status": "failed_slo",
+        "change": "set max_num_batched_tokens from 8192 to 4096",
+        "screen": 0.0,
+        "confirmation_mean": null,
+        "conservative": null,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 15255.766,
+            "itl_p99_ms": 272.174,
+            "output_tok_s": 409.6,
+            "goodput_tok_s": 0.0,
+            "vram_gb": 43.443
+          }
+        ],
+        "confirmation_trials": [],
+        "gate_detail": "ttft_p99 over by 10255.8 ms; itl_p99 over by 147.2 ms"
+      },
+      {
+        "experiment": "exp-0003",
+        "status": "failed_slo",
+        "change": "set max_num_batched_tokens from 8192 to 16384",
+        "screen": 0.0,
+        "confirmation_mean": null,
+        "conservative": null,
+        "screen_trials": [
+          {
+            "ttft_p99_ms": 15224.207,
+            "itl_p99_ms": 134.762,
+            "output_tok_s": 409.6,
+            "goodput_tok_s": 0.0,
+            "vram_gb": 43.822
+          }
+        ],
+        "confirmation_trials": [],
+        "gate_detail": "ttft_p99 over by 10224.2 ms; itl_p99 over by 9.8 ms"
+      }
+    ]
+  }
+]
